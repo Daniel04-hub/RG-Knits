@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>RG Knits | The Future of Textiles</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#00D4FF',
+                            pink: '#FF3CAC',
+                            purple: '#eed6ff',
+                        },
+                        dark: {
+                            DEFAULT: '#050505',
+                            card: 'rgba(14, 20, 23, 0.6)',
+                            border: 'rgba(255, 255, 255, 0.05)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0B0B;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        ::selection {
+            background: rgba(0, 212, 255, 0.3);
+            color: #fff;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glow-hover:hover {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 40px rgba(0, 212, 255, 0.15);
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-8px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00D4FF 0%, #FF3CAC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 10px rgba(255, 60, 172, 0.2));
+        }
+        .bg-gradient-button {
+            background: linear-gradient(135deg, #00D4FF 0%, #FF3CAC 100%);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
+        }
+        .bg-gradient-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #FF3CAC 0%, #00D4FF 100%);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bg-gradient-button:hover::before {
+            opacity: 1;
+        }
+        .bg-gradient-button:hover {
+            box-shadow: 0 10px 30px rgba(255, 60, 172, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+            transform: scale(1.02) translateY(-2px);
+        }
+        .particle-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .product-card {
+            background: linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 40px -10px rgba(0,0,0,0.5);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 15px 40px -10px rgba(0, 212, 255, 0.2), 0 15px 40px -10px rgba(255, 60, 172, 0.15);
+        }
+        .product-img-wrapper {
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+        .product-img-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .product-img {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        .service-card {
+            background: linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 40px -10px rgba(0,0,0,0.5);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 60, 172, 0.3);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 15px 40px -10px rgba(255, 60, 172, 0.15), 0 15px 40px -10px rgba(0, 212, 255, 0.15);
+        }
+        .gallery-img-wrapper {
+            overflow: hidden;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+            filter: brightness(0.9) contrast(1.1);
+        }
+        .gallery-img-wrapper:hover .gallery-img {
+            transform: scale(1.08);
+            filter: brightness(1.1) contrast(1.1);
+        }
+    </style>
+</head>
+<body class="bg-dark text-white font-inter overflow-x-hidden selection:bg-brand-pink selection:text-white">
+<!-- Global Navigation -->
+<nav id="main-nav" class="fixed top-0 w-full z-50 bg-transparent transition-all duration-300 ease-in-out">
+    <div class="flex justify-between items-center px-6 md:px-12 py-4 w-full max-w-[1920px] mx-auto">
+        <span class="text-2xl md:text-3xl font-black tracking-tighter text-white uppercase font-poppins">RG Knits</span>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden xl:flex items-center gap-8 font-poppins font-semibold uppercase tracking-widest text-xs">
+            <a class="text-gray-300 hover:text-white transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-brand-blue after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300" href="index.html">Home</a>
+            <a class="text-gray-300 hover:text-white transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-brand-blue after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300" href="#">About</a>
+            <a class="text-gray-300 hover:text-white transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-brand-blue after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300" href="#">Products</a>
+            <a class="text-white hover:text-white transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-brand-blue after:scale-x-100" href="services.html">Services</a>
+            <a class="text-gray-300 hover:text-white transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-brand-blue after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300" href="#">Gallery</a>
+            <a class="text-gray-300 hover:text-white transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-brand-blue after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300" href="#">Contact</a>
+            
+            <a href="#" class="bg-gradient-button px-8 py-3 ml-4 rounded-full font-poppins uppercase text-xs font-bold tracking-widest text-white inline-block hover:shadow-[0_0_25px_rgba(255,60,172,0.6)]">
+                Get Quote
+            </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" class="xl:hidden flex flex-col gap-1.5 focus:outline-none z-50 relative group">
+            <span class="block w-6 h-0.5 bg-white transition-all duration-300 group-hover:bg-brand-blue"></span>
+            <span class="block w-6 h-0.5 bg-white transition-all duration-300 group-hover:bg-brand-pink"></span>
+            <span class="block w-6 h-0.5 bg-white transition-all duration-300 group-hover:bg-brand-blue"></span>
+        </button>
+    </div>
+
+    <!-- Mobile Slide-in Menu -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-full max-w-sm bg-dark/95 backdrop-blur-3xl border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col pt-24 px-8 pb-12 z-40 hidden">
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-gray-400 hover:text-white transition-transform hover:rotate-90 duration-300">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <div class="flex flex-col gap-8 font-poppins font-bold uppercase tracking-widest text-sm text-gray-300 mt-10">
+            <a href="index.html" class="group hover:text-brand-blue transition-colors flex items-center"><span class="text-brand-blue opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 mr-2">→</span> Home</a>
+            <a href="#" class="group hover:text-brand-pink transition-colors flex items-center"><span class="text-brand-pink opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 mr-2">→</span> About</a>
+            <a href="#" class="group hover:text-brand-blue transition-colors flex items-center"><span class="text-brand-blue opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 mr-2">→</span> Products</a>
+            <a href="services.html" class="text-brand-pink group transition-colors flex items-center"><span class="text-brand-pink translate-x-0 mr-2">→</span> Services</a>
+            <a href="#" class="group hover:text-brand-blue transition-colors flex items-center"><span class="text-brand-blue opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 mr-2">→</span> Gallery</a>
+            <a href="#" class="group hover:text-brand-blue transition-colors flex items-center"><span class="text-brand-blue opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 mr-2">→</span> Contact</a>
+        </div>
+        <div class="mt-auto pt-12">
+            <a href="#" class="bg-gradient-button w-full text-center px-8 py-4 rounded-full font-poppins uppercase text-sm font-bold tracking-widest text-white block shadow-[0_0_25px_rgba(255,60,172,0.4)]">
+                Get Quote
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Section for Services -->
+<header id="services-hero" class="relative pt-48 pb-20 flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 particle-bg opacity-40 pointer-events-none parallax-bg-1"></div>
+    <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-brand-blue/20 blur-[150px] rounded-full animate-pulse parallax-blob-1"></div>
+    
+    <div class="container mx-auto px-12 relative z-10 text-center">
+        <span class="font-poppins font-bold text-brand-pink mb-4 block tracking-[0.4em] text-sm uppercase">What We Do</span>
+        <h1 class="font-poppins font-black text-6xl md:text-8xl text-white mb-8 leading-[1.05] tracking-tight text-shadow-xl">
+            CORE <span class="text-gradient">CAPABILITIES</span>
+        </h1>
+        <p class="font-inter font-light text-gray-300 max-w-3xl mx-auto text-xl leading-relaxed">
+            Delivering unparalleled manufacturing scale, precision custom branding, and corporate uniform design. Step inside the future of tech-driven textile production.
+        </p>
+    </div>
+</header>
+
+<!-- Services Details -->
+<section class="py-20 z-20 relative">
+    <div class="container mx-auto px-12 space-y-40">
+        
+        <!-- Service 1 -->
+        <div class="flex flex-col lg:flex-row items-center gap-16 service-row">
+            <div class="lg:w-1/2">
+                <div class="w-16 h-16 bg-brand-blue/10 rounded-2xl flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(0,212,255,0.2)]">
+                    <span class="material-symbols-outlined text-brand-blue text-4xl" data-icon="factory">factory</span>
+                </div>
+                <h2 class="font-poppins font-black text-5xl text-white mb-6 tracking-tight">BULK <span class="text-gradient">ORDERS</span></h2>
+                <p class="text-gray-400 font-inter text-xl leading-relaxed mb-8">
+                    Large scale manufacturing equipped with state-of-the-art machinery ensuring absolute consistency across high-volume demands. We handle complex logistics so you don't have to.
+                </p>
+                <a href="index.html#contact" class="inline-flex items-center gap-3 text-brand-blue font-poppins font-bold uppercase tracking-widest hover:text-white transition-colors">
+                    Start Bulk Order <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+            <div class="lg:w-1/2">
+                <div class="rounded-[2rem] overflow-hidden border border-white/10 glass-panel shadow-2xl relative block-animate">
+                    <img src="./assets/bulk_orders.png" alt="Advanced Factory" class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-[1s]" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="flex flex-col lg:flex-row-reverse items-center gap-16 service-row">
+            <div class="lg:w-1/2">
+                <div class="w-16 h-16 bg-brand-pink/10 rounded-2xl flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(255,60,172,0.2)]">
+                    <span class="material-symbols-outlined text-brand-pink text-4xl" data-icon="branding_watermark">branding_watermark</span>
+                </div>
+                <h2 class="font-poppins font-black text-5xl text-white mb-6 tracking-tight">CUSTOM <span class="text-gradient">BRANDING</span></h2>
+                <p class="text-gray-400 font-inter text-xl leading-relaxed mb-8">
+                    Embroider, print, and tag your brand with clinical precision. From woven neck labels to specialized packaging, we ensure your garments carry a premium finishing touch.
+                </p>
+                <a href="index.html#contact" class="inline-flex items-center gap-3 text-brand-pink font-poppins font-bold uppercase tracking-widest hover:text-white transition-colors">
+                    Request Branding <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+            <div class="lg:w-1/2">
+                <div class="rounded-[2rem] overflow-hidden border border-white/10 glass-panel shadow-2xl relative block-animate">
+                    <img src="./assets/custom_branding.png" alt="Custom Branding" class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-[1s]" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="flex flex-col lg:flex-row items-center gap-16 service-row mb-20">
+            <div class="lg:w-1/2">
+                <div class="w-16 h-16 bg-[#eed6ff]/10 rounded-2xl flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(238,214,255,0.2)]">
+                    <span class="material-symbols-outlined text-[#eed6ff] text-4xl" data-icon="school">school</span>
+                </div>
+                <h2 class="font-poppins font-black text-5xl text-white mb-6 tracking-tight">PREMIUM <span class="text-gradient">UNIFORMS</span></h2>
+                <p class="text-gray-400 font-inter text-xl leading-relaxed mb-8">
+                    Dedicated uniform manufacturing for schools, medical sectors, and corporate teams. We balance robust durability with cutting-edge professional aesthetics.
+                </p>
+                <a href="index.html#contact" class="inline-flex items-center gap-3 text-[#eed6ff] font-poppins font-bold uppercase tracking-widest hover:text-white transition-colors">
+                    Design Uniforms <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+            <div class="lg:w-1/2">
+                <div class="rounded-[2rem] overflow-hidden border border-white/10 glass-panel shadow-2xl relative block-animate">
+                    <img src="./assets/premium_uniforms.png" alt="Premium Uniforms" class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-[1s]" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full border-t border-white/5 pt-32 pb-16 bg-black relative z-20">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-16 px-16 max-w-[1920px] mx-auto">
+        <div class="col-span-1 md:col-span-2">
+            <span class="text-4xl font-black text-white mb-8 block font-poppins">RG KNITS</span>
+            <p class="text-gray-400 max-w-md mb-8 font-inter text-lg leading-relaxed">
+                Revolutionizing textile manufacturing through precision, sustainability, and high-performance design architecture.
+            </p>
+        </div>
+        <div>
+            <h4 class="font-poppins font-bold text-sm tracking-[0.2em] uppercase text-white mb-8">RESOURCES</h4>
+            <div class="flex flex-col gap-5">
+                <a class="font-inter text-lg text-gray-500 hover:text-brand-blue transition-colors" href="#">Privacy Policy</a>
+                <a class="font-inter text-lg text-gray-500 hover:text-brand-blue transition-colors" href="#">Terms of Service</a>
+                <a class="font-inter text-lg text-gray-500 hover:text-brand-blue transition-colors" href="#">Global Logistics</a>
+                <a class="font-inter text-lg text-gray-500 hover:text-brand-blue transition-colors" href="#">Technical Specs</a>
+            </div>
+        </div>
+        <div>
+            <h4 class="font-poppins font-bold text-sm tracking-[0.2em] uppercase text-white mb-8">CONNECT</h4>
+            <div class="flex gap-6">
+                <div class="w-14 h-14 rounded-full glass-panel border border-white/10 flex items-center justify-center hover:border-brand-blue hover:text-brand-blue transition-colors cursor-pointer text-gray-400">
+                    <span class="material-symbols-outlined text-2xl" data-icon="language">language</span>
+                </div>
+                <div class="w-14 h-14 rounded-full glass-panel border border-white/10 flex items-center justify-center hover:border-brand-pink hover:text-brand-pink transition-colors cursor-pointer text-gray-400">
+                    <span class="material-symbols-outlined text-2xl" data-icon="share">share</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-32 pt-12 border-t border-white/5 px-16 max-w-[1920px] mx-auto text-center">
+        <p class="font-poppins font-bold text-sm tracking-[0.2em] uppercase text-gray-600">
+            © 2026 RG KNITS. THE FUTURE OF TEXTILES.
+        </p>
+    </div>
+</footer>
+<script>
+    // Navbar Scroll Effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.classList.add('bg-black/95', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'shadow-[0_4_30px_rgba(0,0,0,0.3)]');
+            nav.classList.remove('bg-transparent', 'py-4');
+            nav.classList.add('py-2');
+        } else {
+            nav.classList.remove('bg-black/95', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'shadow-[0_4_30px_rgba(0,0,0,0.3)]', 'py-2');
+            nav.classList.add('bg-transparent', 'py-4');
+        }
+    });
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function toggleMenu() {
+        if(mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.remove('hidden');
+            // Small timeout to allow display:block to apply before animating transform
+            setTimeout(() => {
+                mobileMenu.classList.remove('translate-x-full');
+            }, 10);
+        } else {
+            mobileMenu.classList.add('translate-x-full');
+            // Wait for slide-out animation to finish before hiding
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 500); // matches duration-500
+        }
+    }
+
+    mobileBtn.addEventListener('click', toggleMenu);
+    closeBtn.addEventListener('click', toggleMenu);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Contextual Timeline for Hero Section Parallax
+    // Contextual Timeline for Hero Section Parallax
+    gsap.to('.parallax-blob-1', {
+        y: 200,
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#services-hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+        }
+    });
+
+    gsap.to('.parallax-bg-1', {
+        y: 100,
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#services-hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+        }
+    });
+
+    // Reveal animations for the services rows
+    gsap.utils.toArray('.service-row').forEach(row => {
+        gsap.fromTo(row, 
+            { opacity: 0, y: 80 }, 
+            { 
+                opacity: 1, 
+                y: 0, 
+                duration: 1.2, 
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: row,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        );
+    });
+    </script>
+</body>
+</html>

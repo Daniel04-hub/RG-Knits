@@ -1,0 +1,215 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #fafafa;
+    --accent: #1CAAD9;
+    --accent-secondary: #ff3366;
+    --glass-bg: rgba(25, 25, 25, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Syncopate', sans-serif;
+    text-transform: uppercase;
+}
+
+.highlight {
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    z-index: 1000;
+    background: transparent;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* 3D Garment - Fixed and Floating */
+.fixed-garment-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 800px;
+    z-index: 10;
+    pointer-events: auto; /* Let users click/drag */
+    overflow: hidden; /* Crop the overflow */
+}
+
+/* No Box styling, just pure iframe */
+.fixed-garment-wrapper iframe {
+    position: absolute;
+    top: -60px;
+    left: -60px;
+    width: calc(100% + 120px);
+    height: calc(100% + 120px);
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+/* Make rolling content sit below garment visually, but allow pointer events to pass through wrapper */
+.scrolling-content {
+    position: relative;
+    z-index: 20; 
+    pointer-events: none; /* Let user drag the T-shirt even if they click on invisible parts of this container */
+}
+
+.scrolling-content a,
+.scrolling-content button,
+.scrolling-content .content-block {
+    pointer-events: auto; /* Only interactive elements should intercept clicks */
+}
+
+/* Sections */
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.content-block {
+    max-width: 500px;
+}
+
+.left-aligned {
+    margin-right: auto;
+}
+
+.right-aligned {
+    margin-left: auto;
+    margin-right: 35%; /* Offset from the T-shirt */
+}
+
+/* Hero */
+.hero-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #a0a0a0;
+    margin-bottom: 3rem;
+}
+
+.scroll-prompt {
+    font-size: 0.8rem;
+    color: #888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Details Section */
+.details-section .detail-item {
+    margin-bottom: 2rem;
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.detail-item h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.detail-item p {
+    color: #a0a0a0;
+}
+
+/* Footer */
+footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 30vh;
+    border-top: 1px solid var(--glass-border);
+    background: #050505;
+    text-align: center;
+}
+
+footer p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media (max-width: 1000px) {
+    .fixed-garment-wrapper {
+        left: 50%;
+        top: 25%;
+        width: 100%;
+        height: 50vh;
+        opacity: 0.5; /* Fade out behind text */
+        z-index: 0;
+    }
+    
+    .content-block {
+        margin: 0 auto;
+        text-align: center;
+        background: rgba(0,0,0,0.7);
+        padding: 2rem;
+        border-radius: 15px;
+    }
+}
